@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baker Calculator Privacy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Одна колонка для чтения; языки переключаются вкладками, тексты лежат рядом в разметке. */
+  :root {
+    --bg: #F6F1E9; --card: #FFFDF9; --fg: #2B2118; --muted: #6E6152; --rule: #E4D9C8; --accent: #9C5522;
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --body: 'Source Sans 3', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #1A1511; --card: #231D17; --fg: #F1E8DC; --muted: #B3A493; --rule: #3A3027; --accent: #E09A5F; color-scheme: dark }
+  }
+  :root[data-theme="dark"] { --bg: #1A1511; --card: #231D17; --fg: #F1E8DC; --muted: #B3A493; --rule: #3A3027; --accent: #E09A5F; color-scheme: dark }
+
+  body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  main { max-width: 680px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 28px; }
+  header { display: grid; gap: 6px; }
+  .app { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 600 clamp(30px, 6vw, 40px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+  h2 { font: 600 21px/1.3 var(--display); margin: 0 0 6px; text-wrap: balance; }
+  .date { color: var(--muted); font-size: 15px; }
+  .tabs { display: flex; gap: 6px; }
+  .tabs button { font: 600 15px var(--body); color: var(--fg); background: transparent; border: 1px solid var(--rule);
+    border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .summary { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; }
+  .summary ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  section { border-top: 1px solid var(--rule); padding-top: 20px; }
+  section p, section ul { margin: 0 0 10px; }
+  section ul { padding-left: 20px; }
+  a { color: var(--accent); }
+  .lang { display: grid; gap: 22px; }
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <div class="app">Baker Calculator</div>
+    <div class="tabs" role="tablist">
+      <button id="tab-en" role="tab" aria-selected="true" data-lang="en">English</button>
+      <button id="tab-ru" role="tab" aria-selected="false" data-lang="ru">Русский</button>
+    </div>
+  </header>
+
+  <article class="lang" id="en" lang="en">
+    <div>
+      <h1>Privacy Policy</h1>
+      <div class="date">Effective 25 November 2026</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>No account and no sign-up.</li>
+        <li>Your recipes and settings stay on your device.</li>
+        <li>No ads, no analytics, no tracking across apps.</li>
+        <li>Payments are handled by Apple or Google. We never see your card details.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>Data stored on your device</h2>
+      <p>Baker Calculator saves your recipes, your chosen language and the state of your Pro subscription in the app's local storage on your device. This data is not sent to us or to anyone else. Deleting the app deletes it.</p>
+    </section>
+
+    <section>
+      <h2>Purchases and subscriptions</h2>
+      <p>Baker Calculator Pro is sold as an auto-renewable subscription through the App Store or Google Play. The store processes the payment under its own privacy policy, and we receive no payment card or billing details.</p>
+      <p>To confirm that your subscription is active, the app uses RevenueCat, Inc. RevenueCat receives a random anonymous app user ID, your purchase and transaction history for this app, and basic technical data: device model, operating system and app version, store country and IP address. It does not receive your name or email. See the <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a>.</p>
+      <p>You can manage or cancel your subscription at any time in your App Store or Google Play account settings.</p>
+    </section>
+
+    <section>
+      <h2>What we don't do</h2>
+      <ul>
+        <li>We don't show ads and don't use advertising identifiers.</li>
+        <li>We don't use analytics or crash-reporting services.</li>
+        <li>We don't sell or share personal data.</li>
+        <li>We don't track you across other apps or websites.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>The app is not directed at children under 13 and does not knowingly collect their personal data.</p>
+    </section>
+
+    <section>
+      <h2>Your rights</h2>
+      <p>Because we hold no personal data on our side, there is nothing for us to export or delete. To have your anonymous purchase record removed from RevenueCat, contact us through the <a href="./">support page</a>.</p>
+    </section>
+
+    <section>
+      <h2>Changes</h2>
+      <p>If this policy changes, we will update it on this page and change the effective date above.</p>
+    </section>
+  </article>
+
+  <article class="lang" id="ru" lang="ru" hidden>
+    <div>
+      <h1>Политика конфиденциальности</h1>
+      <div class="date">Действует с 25 ноября 2026 г.</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>Без аккаунта и регистрации.</li>
+        <li>Рецепты и настройки хранятся только на вашем устройстве.</li>
+        <li>Нет рекламы, аналитики и отслеживания между приложениями.</li>
+        <li>Оплату проводят Apple или Google. Данные карты мы не видим.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>Данные на устройстве</h2>
+      <p>Baker Calculator сохраняет ваши рецепты, выбранный язык и статус подписки Pro в локальном хранилище приложения на устройстве. Эти данные не передаются ни нам, ни третьим лицам и удаляются вместе с приложением.</p>
+    </section>
+
+    <section>
+      <h2>Покупки и подписка</h2>
+      <p>Baker Calculator Pro продаётся как автоматически продлеваемая подписка через App Store или Google Play. Платёж обрабатывает магазин по своей политике конфиденциальности. Данные карты и платёжные реквизиты к нам не попадают.</p>
+      <p>Чтобы проверить, активна ли подписка, приложение использует сервис RevenueCat, Inc. RevenueCat получает случайный анонимный идентификатор пользователя приложения, историю покупок в этом приложении и технические данные: модель устройства, версии системы и приложения, страну магазина и IP-адрес. Имя и email сервис не получает. Подробнее в <a href="https://www.revenuecat.com/privacy">политике RevenueCat</a>.</p>
+      <p>Управлять подпиской и отменить её можно в любой момент в настройках аккаунта App Store или Google Play.</p>
+    </section>
+
+    <section>
+      <h2>Чего мы не делаем</h2>
+      <ul>
+        <li>Не показываем рекламу и не используем рекламные идентификаторы.</li>
+        <li>Не используем сервисы аналитики и отчётов о сбоях.</li>
+        <li>Не продаём и не передаём персональные данные.</li>
+        <li>Не отслеживаем вас в других приложениях и на сайтах.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Дети</h2>
+      <p>Приложение не предназначено для детей младше 13 лет и сознательно не собирает их данные.</p>
+    </section>
+
+    <section>
+      <h2>Ваши права</h2>
+      <p>Мы не храним у себя персональных данных, поэтому выгружать или удалять с нашей стороны нечего. Чтобы удалить анонимную запись о покупках из RevenueCat, напишите нам через <a href="./">страницу поддержки</a>.</p>
+    </section>
+
+    <section>
+      <h2>Изменения</h2>
+      <p>Если политика изменится, мы обновим эту страницу и дату вступления в силу.</p>
+    </section>
+  </article>
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.tabs button');
+  const show = (lang) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
+    document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.id !== lang));
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.lang)));
+  if (location.hash === '#ru' || (!location.hash && (navigator.language || '').startsWith('ru'))) show('ru');
+</script>
+</body>
+</html>
