@@ -54,7 +54,7 @@
     </div>
   </header>
 
-  <article class="lang" id="en" lang="en" hidden>
+  <article class="lang" data-lang="en" lang="en" hidden>
 
     <div>
       <h1>Privacy Policy</h1>
@@ -108,7 +108,7 @@
     </section>
 
   </article>
-  <article class="lang" id="zh" lang="zh" hidden>
+  <article class="lang" data-lang="zh" lang="zh" hidden>
 
     <div>
       <h1>隐私政策</h1>
@@ -162,7 +162,7 @@
     </section>
 
   </article>
-  <article class="lang" id="hi" lang="hi" hidden>
+  <article class="lang" data-lang="hi" lang="hi" hidden>
 
     <div>
       <h1>गोपनीयता नीति</h1>
@@ -216,7 +216,7 @@
     </section>
 
   </article>
-  <article class="lang" id="es" lang="es" hidden>
+  <article class="lang" data-lang="es" lang="es" hidden>
 
     <div>
       <h1>Política de privacidad</h1>
@@ -270,7 +270,7 @@
     </section>
 
   </article>
-  <article class="lang" id="fr" lang="fr" hidden>
+  <article class="lang" data-lang="fr" lang="fr" hidden>
 
     <div>
       <h1>Politique de confidentialité</h1>
@@ -324,7 +324,7 @@
     </section>
 
   </article>
-  <article class="lang" id="ar" lang="ar" dir="rtl" hidden>
+  <article class="lang" data-lang="ar" lang="ar" dir="rtl" hidden>
 
     <div>
       <h1>سياسة الخصوصية</h1>
@@ -378,7 +378,7 @@
     </section>
 
   </article>
-  <article class="lang" id="ru" lang="ru" hidden>
+  <article class="lang" data-lang="ru" lang="ru" hidden>
 
     <div>
       <h1>Политика конфиденциальности</h1>
@@ -439,13 +439,15 @@
   const tabs = document.querySelectorAll('.tabs button');
   const show = (lang) => {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
-    document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.id !== lang));
+    document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.dataset.lang !== lang));
     document.documentElement.lang = lang;
   };
   tabs.forEach((b) => b.addEventListener('click', () => { show(b.dataset.lang); history.replaceState(null, '', '#' + b.dataset.lang); }));
   // Язык: #ru в адресе (так открывает приложение), иначе язык браузера, иначе английский.
   const pick = (code) => langs.find((l) => (code || '').toLowerCase().startsWith(l));
-  show(pick(location.hash.slice(1)) || pick(navigator.language) || 'en');
+  const fromUrl = () => show(pick(location.hash.slice(1)) || pick(navigator.language) || 'en');
+  window.addEventListener('hashchange', fromUrl);
+  fromUrl();
 </script>
 </body>
 </html>

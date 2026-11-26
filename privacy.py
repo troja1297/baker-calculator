@@ -116,7 +116,7 @@ LISTS = {'dont'}  # разделы-списки; в остальных абза�
 
 def article(lang, d):
     dir_attr = ' dir="rtl"' if lang in RTL else ''
-    out = [f'  <article class="lang" id="{lang}" lang="{lang}"{dir_attr} hidden>',
+    out = [f'  <article class="lang" data-lang="{lang}" lang="{lang}"{dir_attr} hidden>',
            f'    <div>\n      <h1>{html.escape(d["title"])}</h1>\n      <div class="date">{html.escape(d["date"])}</div>\n    </div>',
            '    <div class="summary">\n      <ul>\n' + ''.join(f'        <li>{html.escape(x)}</li>\n' for x in d['summary']) + '      </ul>\n    </div>']
     for key in SECTIONS:
@@ -187,13 +187,15 @@ page = f'''<!doctype html>
   const tabs = document.querySelectorAll('.tabs button');
   const show = (lang) => {{
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
-    document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.id !== lang));
+    document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.dataset.lang !== lang));
     document.documentElement.lang = lang;
   }};
   tabs.forEach((b) => b.addEventListener('click', () => {{ show(b.dataset.lang); history.replaceState(null, '', '#' + b.dataset.lang); }}));
   // Язык: #ru в адресе (так открывает приложение), иначе язык браузера, иначе английский.
   const pick = (code) => langs.find((l) => (code || '').toLowerCase().startsWith(l));
-  show(pick(location.hash.slice(1)) || pick(navigator.language) || 'en');
+  const fromUrl = () => show(pick(location.hash.slice(1)) || pick(navigator.language) || 'en');
+  window.addEventListener('hashchange', fromUrl);
+  fromUrl();
 </script>
 </body>
 </html>
