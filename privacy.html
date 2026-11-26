@@ -6,51 +6,56 @@
 <title>Baker Calculator Privacy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-  /* Одна колонка для чтения; языки переключаются вкладками, тексты лежат рядом в разметке. */
+  /* Сгенерировано privacy.py — правьте тексты там. Одна колонка; язык выбирается вкладкой, #lang в адресе или языком браузера. */
   :root {
     --bg: #F6F1E9; --card: #FFFDF9; --fg: #2B2118; --muted: #6E6152; --rule: #E4D9C8; --accent: #9C5522;
     --display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --body: 'Source Sans 3', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --body: 'Source Sans 3', -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #1A1511; --card: #231D17; --fg: #F1E8DC; --muted: #B3A493; --rule: #3A3027; --accent: #E09A5F; color-scheme: dark }
+    :root { --bg: #1A1511; --card: #231D17; --fg: #F1E8DC; --muted: #B3A493; --rule: #3A3027; --accent: #E09A5F; color-scheme: dark }
   }
-  :root[data-theme="dark"] { --bg: #1A1511; --card: #231D17; --fg: #F1E8DC; --muted: #B3A493; --rule: #3A3027; --accent: #E09A5F; color-scheme: dark }
-
-  body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body);
+  [hidden] { display: none !important }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body);
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   main { max-width: 680px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 28px; }
-  header { display: grid; gap: 6px; }
+  header { display: grid; gap: 10px; }
   .app { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   h1 { font: 600 clamp(30px, 6vw, 40px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+  [lang="zh"] h1, [lang="hi"] h1, [lang="ar"] h1, [lang="zh"] h2, [lang="hi"] h2, [lang="ar"] h2 { font-family: var(--body); font-weight: 700; }
   h2 { font: 600 21px/1.3 var(--display); margin: 0 0 6px; text-wrap: balance; }
   .date { color: var(--muted); font-size: 15px; }
-  .tabs { display: flex; gap: 6px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .tabs button { font: 600 15px var(--body); color: var(--fg); background: transparent; border: 1px solid var(--rule);
-    border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+    border-radius: 999px; padding: 6px 14px; cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .summary { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; }
-  .summary ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .summary ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
   section { border-top: 1px solid var(--rule); padding-top: 20px; }
   section p, section ul { margin: 0 0 10px; }
-  section ul { padding-left: 20px; }
+  section ul { padding-inline-start: 20px; }
   a { color: var(--accent); }
   .lang { display: grid; gap: 22px; }
 </style>
 </head>
 <body>
-
 <main>
   <header>
     <div class="app">Baker Calculator</div>
     <div class="tabs" role="tablist">
-      <button id="tab-en" role="tab" aria-selected="true" data-lang="en">English</button>
-      <button id="tab-ru" role="tab" aria-selected="false" data-lang="ru">Русский</button>
+      <button role="tab" aria-selected="false" data-lang="en" lang="en">English</button>
+      <button role="tab" aria-selected="false" data-lang="zh" lang="zh">简体中文</button>
+      <button role="tab" aria-selected="false" data-lang="hi" lang="hi">हिन्दी</button>
+      <button role="tab" aria-selected="false" data-lang="es" lang="es">Español</button>
+      <button role="tab" aria-selected="false" data-lang="fr" lang="fr">Français</button>
+      <button role="tab" aria-selected="false" data-lang="ar" lang="ar">العربية</button>
+      <button role="tab" aria-selected="false" data-lang="ru" lang="ru">Русский</button>
     </div>
   </header>
 
-  <article class="lang" id="en" lang="en">
+  <article class="lang" id="en" lang="en" hidden>
+
     <div>
       <h1>Privacy Policy</h1>
       <div class="date">Effective 25 November 2026</div>
@@ -78,7 +83,7 @@
     </section>
 
     <section>
-      <h2>What we don't do</h2>
+      <h2>What we don&#x27;t do</h2>
       <ul>
         <li>We don't show ads and don't use advertising identifiers.</li>
         <li>We don't use analytics or crash-reporting services.</li>
@@ -101,9 +106,280 @@
       <h2>Changes</h2>
       <p>If this policy changes, we will update it on this page and change the effective date above.</p>
     </section>
-  </article>
 
+  </article>
+  <article class="lang" id="zh" lang="zh" hidden>
+
+    <div>
+      <h1>隐私政策</h1>
+      <div class="date">2026 年 11 月 25 日起生效</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>无需账户，无需注册。</li>
+        <li>你的配方和设置只保存在你的设备上。</li>
+        <li>没有广告、没有分析统计，也不会跨应用追踪。</li>
+        <li>付款由 Apple 或 Google 处理，我们看不到你的银行卡信息。</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>保存在设备上的数据</h2>
+      <p>Baker Calculator 会把你的配方、所选语言和 Pro 订阅状态保存在设备上的应用本地存储中。这些数据不会发送给我们或任何其他人。删除应用即会删除这些数据。</p>
+    </section>
+
+    <section>
+      <h2>购买与订阅</h2>
+      <p>Baker Calculator Pro 通过 App Store 或 Google Play 以自动续订订阅的形式销售。付款由商店按其自身的隐私政策处理，我们不会收到任何银行卡或账单信息。</p>
+      <p>为确认你的订阅是否有效，应用使用 RevenueCat, Inc. 的服务。RevenueCat 会收到一个随机的匿名应用用户 ID、你在本应用中的购买和交易记录，以及基本技术数据：设备型号、操作系统和应用版本、商店所在国家/地区和 IP 地址。它不会收到你的姓名或电子邮箱。详见 <a href="https://www.revenuecat.com/privacy">RevenueCat 隐私政策</a>。</p>
+      <p>你可以随时在 App Store 或 Google Play 账户设置中管理或取消订阅。</p>
+    </section>
+
+    <section>
+      <h2>我们不做的事</h2>
+      <ul>
+        <li>不展示广告，不使用广告标识符。</li>
+        <li>不使用分析或崩溃报告服务。</li>
+        <li>不出售或分享个人数据。</li>
+        <li>不在其他应用或网站中追踪你。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>儿童</h2>
+      <p>本应用不面向 13 岁以下儿童，也不会有意收集他们的个人数据。</p>
+    </section>
+
+    <section>
+      <h2>你的权利</h2>
+      <p>由于我们这边不保存任何个人数据，因此没有可供导出或删除的内容。如需从 RevenueCat 删除你的匿名购买记录，请通过<a href="./">支持页面</a>联系我们。</p>
+    </section>
+
+    <section>
+      <h2>变更</h2>
+      <p>如本政策有变，我们会在本页更新，并修改上方的生效日期。</p>
+    </section>
+
+  </article>
+  <article class="lang" id="hi" lang="hi" hidden>
+
+    <div>
+      <h1>गोपनीयता नीति</h1>
+      <div class="date">25 नवंबर 2026 से प्रभावी</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>कोई खाता नहीं, कोई साइन-अप नहीं।</li>
+        <li>आपकी रेसिपी और सेटिंग आपके डिवाइस पर ही रहती हैं।</li>
+        <li>कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं, ऐप्स के पार कोई ट्रैकिंग नहीं।</li>
+        <li>भुगतान Apple या Google संभालते हैं। हम आपके कार्ड का विवरण कभी नहीं देखते।</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>आपके डिवाइस पर सहेजा गया डेटा</h2>
+      <p>Baker Calculator आपकी रेसिपी, चुनी गई भाषा और Pro सदस्यता की स्थिति आपके डिवाइस पर ऐप के लोकल स्टोरेज में सहेजता है। यह डेटा न हमें भेजा जाता है, न किसी और को। ऐप हटाने पर यह भी हट जाता है।</p>
+    </section>
+
+    <section>
+      <h2>खरीदारी और सदस्यता</h2>
+      <p>Baker Calculator Pro, App Store या Google Play के ज़रिए अपने-आप नवीनीकृत होने वाली सदस्यता के रूप में बेचा जाता है। भुगतान स्टोर अपनी गोपनीयता नीति के तहत संसाधित करता है, और हमें कोई कार्ड या बिलिंग विवरण नहीं मिलता।</p>
+      <p>आपकी सदस्यता सक्रिय है या नहीं, यह जाँचने के लिए ऐप RevenueCat, Inc. का उपयोग करता है। RevenueCat को एक यादृच्छिक गुमनाम ऐप यूज़र ID, इस ऐप में आपकी खरीदारी और लेन-देन का इतिहास, और बुनियादी तकनीकी डेटा मिलता है: डिवाइस मॉडल, ऑपरेटिंग सिस्टम और ऐप का संस्करण, स्टोर का देश और IP पता। इसे आपका नाम या ईमेल नहीं मिलता। देखें <a href="https://www.revenuecat.com/privacy">RevenueCat की गोपनीयता नीति</a>।</p>
+      <p>आप अपनी सदस्यता कभी भी App Store या Google Play खाते की सेटिंग में प्रबंधित या रद्द कर सकते हैं।</p>
+    </section>
+
+    <section>
+      <h2>हम क्या नहीं करते</h2>
+      <ul>
+        <li>हम विज्ञापन नहीं दिखाते और विज्ञापन पहचानकर्ता का उपयोग नहीं करते।</li>
+        <li>हम एनालिटिक्स या क्रैश-रिपोर्टिंग सेवाओं का उपयोग नहीं करते।</li>
+        <li>हम व्यक्तिगत डेटा न बेचते हैं, न साझा करते हैं।</li>
+        <li>हम आपको दूसरे ऐप्स या वेबसाइटों पर ट्रैक नहीं करते।</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>बच्चे</h2>
+      <p>यह ऐप 13 वर्ष से कम उम्र के बच्चों के लिए नहीं है और जानबूझकर उनका व्यक्तिगत डेटा एकत्र नहीं करता।</p>
+    </section>
+
+    <section>
+      <h2>आपके अधिकार</h2>
+      <p>हम अपनी ओर से कोई व्यक्तिगत डेटा नहीं रखते, इसलिए निर्यात करने या हटाने के लिए कुछ नहीं है। RevenueCat से अपना गुमनाम खरीदारी रिकॉर्ड हटवाने के लिए <a href="./">सहायता पेज</a> के ज़रिए हमसे संपर्क करें।</p>
+    </section>
+
+    <section>
+      <h2>बदलाव</h2>
+      <p>अगर यह नीति बदलती है, तो हम इस पेज को अपडेट करेंगे और ऊपर दी गई प्रभावी तिथि बदल देंगे।</p>
+    </section>
+
+  </article>
+  <article class="lang" id="es" lang="es" hidden>
+
+    <div>
+      <h1>Política de privacidad</h1>
+      <div class="date">Vigente desde el 25 de noviembre de 2026</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>Sin cuenta ni registro.</li>
+        <li>Tus recetas y ajustes se quedan en tu dispositivo.</li>
+        <li>Sin anuncios, sin analítica y sin seguimiento entre apps.</li>
+        <li>Los pagos los gestionan Apple o Google. Nunca vemos los datos de tu tarjeta.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>Datos guardados en tu dispositivo</h2>
+      <p>Baker Calculator guarda tus recetas, el idioma elegido y el estado de tu suscripción Pro en el almacenamiento local de la app en tu dispositivo. Estos datos no se envían ni a nosotros ni a nadie más. Al borrar la app, se borran.</p>
+    </section>
+
+    <section>
+      <h2>Compras y suscripciones</h2>
+      <p>Baker Calculator Pro se vende como suscripción de renovación automática a través del App Store o Google Play. La tienda procesa el pago según su propia política de privacidad y no recibimos ningún dato de tarjeta ni de facturación.</p>
+      <p>Para comprobar que tu suscripción está activa, la app utiliza RevenueCat, Inc. RevenueCat recibe un identificador anónimo y aleatorio de usuario de la app, tu historial de compras y transacciones en esta app y datos técnicos básicos: modelo del dispositivo, versión del sistema operativo y de la app, país de la tienda y dirección IP. No recibe tu nombre ni tu correo electrónico. Consulta la <a href="https://www.revenuecat.com/privacy">política de privacidad de RevenueCat</a>.</p>
+      <p>Puedes gestionar o cancelar tu suscripción en cualquier momento en los ajustes de tu cuenta del App Store o Google Play.</p>
+    </section>
+
+    <section>
+      <h2>Lo que no hacemos</h2>
+      <ul>
+        <li>No mostramos anuncios ni usamos identificadores publicitarios.</li>
+        <li>No usamos servicios de analítica ni de informes de fallos.</li>
+        <li>No vendemos ni compartimos datos personales.</li>
+        <li>No te seguimos en otras apps ni sitios web.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Menores</h2>
+      <p>La app no está dirigida a menores de 13 años y no recopila conscientemente sus datos personales.</p>
+    </section>
+
+    <section>
+      <h2>Tus derechos</h2>
+      <p>Como no guardamos datos personales de nuestro lado, no hay nada que exportar ni borrar. Para eliminar tu registro anónimo de compras en RevenueCat, escríbenos a través de la <a href="./">página de soporte</a>.</p>
+    </section>
+
+    <section>
+      <h2>Cambios</h2>
+      <p>Si esta política cambia, la actualizaremos en esta página y cambiaremos la fecha de vigencia indicada arriba.</p>
+    </section>
+
+  </article>
+  <article class="lang" id="fr" lang="fr" hidden>
+
+    <div>
+      <h1>Politique de confidentialité</h1>
+      <div class="date">En vigueur depuis le 25 novembre 2026</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>Ni compte ni inscription.</li>
+        <li>Vos recettes et réglages restent sur votre appareil.</li>
+        <li>Ni publicité, ni statistiques, ni suivi entre applications.</li>
+        <li>Les paiements sont gérés par Apple ou Google. Nous ne voyons jamais vos données de carte.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>Données enregistrées sur votre appareil</h2>
+      <p>Baker Calculator enregistre vos recettes, la langue choisie et l’état de votre abonnement Pro dans le stockage local de l’application sur votre appareil. Ces données ne sont envoyées ni à nous ni à personne d’autre. Supprimer l’application les supprime.</p>
+    </section>
+
+    <section>
+      <h2>Achats et abonnements</h2>
+      <p>Baker Calculator Pro est vendu sous forme d’abonnement à renouvellement automatique via l’App Store ou Google Play. Le paiement est traité par la boutique selon sa propre politique de confidentialité, et nous ne recevons aucune donnée de carte ni de facturation.</p>
+      <p>Pour vérifier que votre abonnement est actif, l’application utilise RevenueCat, Inc. RevenueCat reçoit un identifiant utilisateur anonyme et aléatoire, votre historique d’achats et de transactions dans cette application, ainsi que des données techniques de base : modèle de l’appareil, versions du système et de l’application, pays de la boutique et adresse IP. Il ne reçoit ni votre nom ni votre e-mail. Consultez la <a href="https://www.revenuecat.com/privacy">politique de confidentialité de RevenueCat</a>.</p>
+      <p>Vous pouvez gérer ou résilier votre abonnement à tout moment dans les réglages de votre compte App Store ou Google Play.</p>
+    </section>
+
+    <section>
+      <h2>Ce que nous ne faisons pas</h2>
+      <ul>
+        <li>Nous n’affichons pas de publicité et n’utilisons pas d’identifiants publicitaires.</li>
+        <li>Nous n’utilisons aucun service de statistiques ni de rapports de plantage.</li>
+        <li>Nous ne vendons ni ne partageons de données personnelles.</li>
+        <li>Nous ne vous suivons pas dans d’autres applications ou sites web.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Enfants</h2>
+      <p>L’application ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données personnelles.</p>
+    </section>
+
+    <section>
+      <h2>Vos droits</h2>
+      <p>Comme nous ne conservons aucune donnée personnelle de notre côté, il n’y a rien à exporter ni à supprimer. Pour faire supprimer votre historique d’achats anonyme chez RevenueCat, contactez-nous via la <a href="./">page d’assistance</a>.</p>
+    </section>
+
+    <section>
+      <h2>Modifications</h2>
+      <p>Si cette politique change, nous la mettrons à jour sur cette page et modifierons la date d’entrée en vigueur ci-dessus.</p>
+    </section>
+
+  </article>
+  <article class="lang" id="ar" lang="ar" dir="rtl" hidden>
+
+    <div>
+      <h1>سياسة الخصوصية</h1>
+      <div class="date">سارية اعتبارًا من 25 نوفمبر 2026</div>
+    </div>
+
+    <div class="summary">
+      <ul>
+        <li>لا حساب ولا تسجيل.</li>
+        <li>تبقى وصفاتك وإعداداتك على جهازك.</li>
+        <li>لا إعلانات ولا تحليلات ولا تتبّع عبر التطبيقات.</li>
+        <li>تتولى Apple أو Google عمليات الدفع. لا نرى بيانات بطاقتك أبدًا.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2>البيانات المحفوظة على جهازك</h2>
+      <p>يحفظ Baker Calculator وصفاتك واللغة التي اخترتها وحالة اشتراك Pro في التخزين المحلي للتطبيق على جهازك. لا تُرسل هذه البيانات إلينا ولا إلى أي جهة أخرى، وتُحذف بحذف التطبيق.</p>
+    </section>
+
+    <section>
+      <h2>المشتريات والاشتراكات</h2>
+      <p>يُباع Baker Calculator Pro كاشتراك يتجدد تلقائيًا عبر App Store أو Google Play. يعالج المتجر عملية الدفع وفق سياسة الخصوصية الخاصة به، ولا نتلقى أي بيانات بطاقة أو فوترة.</p>
+      <p>للتحقق من أن اشتراكك نشط، يستخدم التطبيق خدمة RevenueCat, Inc. تتلقى RevenueCat معرّف مستخدم عشوائيًا مجهول الهوية، وسجل مشترياتك ومعاملاتك في هذا التطبيق، وبيانات تقنية أساسية: طراز الجهاز وإصدار نظام التشغيل والتطبيق وبلد المتجر وعنوان IP. ولا تتلقى اسمك أو بريدك الإلكتروني. راجع <a href="https://www.revenuecat.com/privacy">سياسة خصوصية RevenueCat</a>.</p>
+      <p>يمكنك إدارة اشتراكك أو إلغاؤه في أي وقت من إعدادات حسابك في App Store أو Google Play.</p>
+    </section>
+
+    <section>
+      <h2>ما لا نفعله</h2>
+      <ul>
+        <li>لا نعرض إعلانات ولا نستخدم معرّفات إعلانية.</li>
+        <li>لا نستخدم خدمات التحليلات أو تقارير الأعطال.</li>
+        <li>لا نبيع البيانات الشخصية ولا نشاركها.</li>
+        <li>لا نتتبعك في التطبيقات أو المواقع الأخرى.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>الأطفال</h2>
+      <p>التطبيق غير موجّه للأطفال دون 13 عامًا، ولا يجمع بياناتهم الشخصية عن علم.</p>
+    </section>
+
+    <section>
+      <h2>حقوقك</h2>
+      <p>لأننا لا نحتفظ بأي بيانات شخصية من جهتنا، لا يوجد ما نصدّره أو نحذفه. لحذف سجل مشترياتك المجهول من RevenueCat، تواصل معنا عبر <a href="./">صفحة الدعم</a>.</p>
+    </section>
+
+    <section>
+      <h2>التغييرات</h2>
+      <p>إذا تغيّرت هذه السياسة، فسنحدّث هذه الصفحة ونغيّر تاريخ السريان أعلاه.</p>
+    </section>
+
+  </article>
   <article class="lang" id="ru" lang="ru" hidden>
+
     <div>
       <h1>Политика конфиденциальности</h1>
       <div class="date">Действует с 25 ноября 2026 г.</div>
@@ -154,17 +430,22 @@
       <h2>Изменения</h2>
       <p>Если политика изменится, мы обновим эту страницу и дату вступления в силу.</p>
     </section>
+
   </article>
 </main>
 
 <script>
+  const langs = ['en', 'zh', 'hi', 'es', 'fr', 'ar', 'ru'];
   const tabs = document.querySelectorAll('.tabs button');
   const show = (lang) => {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
     document.querySelectorAll('article.lang').forEach((a) => (a.hidden = a.id !== lang));
+    document.documentElement.lang = lang;
   };
-  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.lang)));
-  if (location.hash === '#ru' || (!location.hash && (navigator.language || '').startsWith('ru'))) show('ru');
+  tabs.forEach((b) => b.addEventListener('click', () => { show(b.dataset.lang); history.replaceState(null, '', '#' + b.dataset.lang); }));
+  // Язык: #ru в адресе (так открывает приложение), иначе язык браузера, иначе английский.
+  const pick = (code) => langs.find((l) => (code || '').toLowerCase().startsWith(l));
+  show(pick(location.hash.slice(1)) || pick(navigator.language) || 'en');
 </script>
 </body>
 </html>
